@@ -1,0 +1,49 @@
+<ion-app>
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-content>
+      <div class="brand">
+        <span class="pin"><ion-icon name="location"></ion-icon></span>
+        <div>
+          <p class="name">GeoReporte</p>
+          <p class="tag">Cuidemos juntos la ciudad</p>
+        </div>
+      </div>
+
+      <ion-list lines="none">
+        <ion-list-header>Ver reportes</ion-list-header>
+        @for (f of filters; track f.value) {
+          <ion-item button detail="false" [class.active]="filter() === f.value" (click)="applyFilter(f.value)">
+            <ion-icon slot="start" [name]="f.icon" aria-hidden="true"></ion-icon>
+            <ion-label>{{ f.label }}</ion-label>
+          </ion-item>
+        }
+
+        <ion-list-header>Envío de reportes</ion-list-header>
+        <ion-item button detail="false" [disabled]="syncing()" (click)="syncNow()">
+          <ion-icon slot="start" name="sync-outline" aria-hidden="true"></ion-icon>
+          <ion-label>
+            Sincronizar ahora
+            <p>{{ pending() }} por enviar</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-list-header>Estado del teléfono</ion-list-header>
+        <ion-item>
+          <ion-icon slot="start" [name]="online() ? 'wifi-outline' : 'cloud-offline-outline'" aria-hidden="true"></ion-icon>
+          <ion-label>Conexión</ion-label>
+          <ion-chip slot="end" [class.offline]="!online()">{{ online() ? 'Con internet' : 'Sin internet' }}</ion-chip>
+        </ion-item>
+        <ion-item>
+          <ion-icon slot="start" name="folder-open-outline" aria-hidden="true"></ion-icon>
+          <ion-label>
+            Guardados en el teléfono
+            <p>{{ reports().length }} reportes disponibles sin internet</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="foot"><app-scene [pins]="false" /></div>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

@@ -1,0 +1,18 @@
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100px; padding: 10px 4px; border: 2px solid transparent; border-radius: 20px;
+  background: #fff; box-shadow: var(--gr-shadow-sm); color: var(--gr-text); font-family: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.tile.on { border-color: var(--gr-indigo); background: var(--gr-lavender); color: var(--gr-indigo); box-shadow: 0 8px 18px rgba(63, 70, 184, 0.22); }
+.photo { padding: 12px; }
+.shot { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 18px; background: var(--gr-lavender); }
+.shot.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 24px; text-align: center; color: var(--gr-muted); font-size: 0.875rem; ion-icon { font-size: 38px; color: var(--gr-indigo); } }
+.actions { display: flex; gap: 8px; margin-top: 12px; ion-button { flex: 1; margin: 0; } }
+.whereRow { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.pinCircle { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gr-coral); color: #fff; font-size: 22px; }
+.whereText { min-width: 0; flex: 1; p { margin: 0; } }
+.weather { margin-top: 6px !important; display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--gr-revision-bg); color: var(--gr-revision-fg); font-size: 0.8125rem; font-weight: 700; }
+ion-input, ion-textarea { margin-bottom: 12px; }
+.field-label { margin: 8px 2px 8px; font-weight: 700; color: var(--gr-ink); font-size: 0.9375rem; }
+ion-segment { --background: #fff; border-radius: 999px; box-shadow: var(--gr-shadow-sm); min-height: 48px; padding: 3px; }
+ion-segment-button { min-height: 42px; --color: var(--gr-text); --color-checked: #fff; --indicator-color: var(--gr-indigo); --border-radius: 999px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.save { margin-top: 26px; }
+.spacer { height: 90px; }

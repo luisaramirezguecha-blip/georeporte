@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>GeoReporte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (!online()) {
+    <div class="gr-offline-banner" role="status">
+      <ion-icon name="cloud-offline-outline"></ion-icon>
+      Sin conexión. Guardamos tu reporte y lo enviamos al volver internet.
+    </div>
+  }
+
+  <form class="gr-page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <app-page-hero title="Avisa de un problema" subtitle="Cuéntanos qué pasó y dónde" [pins]="false" />
+
+    <h2 class="gr-section first">1. ¿Qué viste?</h2>
+    <div class="tiles" role="radiogroup" aria-label="Tipo de problema">
+      @for (c of categories; track c) {
+        <button type="button" class="tile" role="radio" [class.on]="form.controls.category.value === c"
+                [attr.aria-checked]="form.controls.category.value === c" (click)="form.controls.category.setValue(c)">
+          <app-category-icon [category]="c" [size]="46" />
+          <span>{{ categoryLabels[c] }}</span>
+        </button>
+      }
+    </div>
+
+    <h2 class="gr-section">2. Foto de evidencia</h2>
+    <div class="gr-card photo">
+      @if (photo()) {
+        <img class="shot" [src]="photo()" alt="Vista previa de la foto" />
+      } @else {
+        <div class="shot empty">
+          <ion-icon name="camera-outline"></ion-icon>
+          <span>Aún no hay foto. Ayuda mucho a quien la revisa.</span>
+        </div>
+      }
+      <div class="actions">
+        <ion-button type="button" [disabled]="photoBusy()" (click)="takePhoto()">
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          {{ photo() ? 'Repetir foto' : 'Tomar foto' }}
+        </ion-button>
+        <ion-button type="button" fill="outline" [disabled]="photoBusy()" (click)="pickPhoto()">
+          <ion-icon slot="start" name="images-outline"></ion-icon>
+          Galería
+        </ion-button>
+      </div>
+    </div>
+
+    <h2 class="gr-section">3. ¿Dónde está?</h2>
+    <div class="gr-card where">
+      <div class="whereRow">
+        <span class="pinCircle"><ion-icon name="location"></ion-icon></span>
+        <div class="whereText">
+          @if (locating()) {
+            <p class="gr-title">Buscando tu ubicación…</p>
+            <p class="gr-muted"><ion-spinner name="dots"></ion-spinner></p>
+          } @else if (location(); as loc) {
+            <p class="gr-title">{{ address() ?? 'Dirección sin resolver' }}</p>
+            <p class="gr-muted">{{ loc.latitude.toFixed(5) }}, {{ loc.longitude.toFixed(5) }} · precisión ±{{ loc.accuracy }} m</p>
+            @if (weather()) { <p class="weather">{{ weather() }}</p> }
+          } @else {
+            <p class="gr-title">Sin ubicación todavía</p>
+            <p class="gr-muted">Activa el GPS y toca el botón.</p>
+          }
+        </div>
+      </div>
+      <ion-button type="button" fill="outline" size="small" [disabled]="locating()" (click)="locate()">
+        <ion-icon slot="start" name="locate-outline"></ion-icon>
+        Actualizar ubicación
+      </ion-button>
+    </div>
+
+    <h2 class="gr-section">4. Cuéntanos más</h2>
+    <ion-input label="Título" labelPlacement="stacked" fill="outline" placeholder="Ej: Bache profundo en la calzada"
+               formControlName="title" maxlength="80" [class.ion-invalid]="invalid('title')" [class.ion-touched]="form.controls.title.touched"></ion-input>
+    @if (invalid('title')) { <p class="gr-error">{{ errorText('title') }}</p> }
+
+    <ion-textarea label="Descripción" labelPlacement="stacked" fill="outline" placeholder="Qué ocurre y qué riesgo representa"
+                  formControlName="description" [autoGrow]="true" rows="3" maxlength="500"
+                  [class.ion-invalid]="invalid('description')" [class.ion-touched]="form.controls.description.touched"></ion-textarea>
+    @if (invalid('description')) { <p class="gr-error">{{ errorText('description') }}</p> }
+
+    <p class="field-label" id="prio-label">¿Qué tan urgente es?</p>
+    <ion-segment formControlName="priority" aria-labelledby="prio-label">
+      @for (p of priorities; track p) {
+        <ion-segment-button [value]="p"><ion-label>{{ priorityLabels[p] }}</ion-label></ion-segment-button>
+      }
+    </ion-segment>
+
+    <ion-button class="cta save" type="submit" expand="block" [disabled]="saving()">
+      @if (saving()) { <ion-spinner name="crescent"></ion-spinner> } @else { Enviar reporte }
+    </ion-button>
+    <div class="spacer"></div>
+  </form>
+</ion-content>

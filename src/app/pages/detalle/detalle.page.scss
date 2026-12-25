@@ -1,0 +1,25 @@
+.cover { height: 210px; border-radius: 28px; overflow: hidden; box-shadow: var(--gr-shadow); }
+.cover img, .cover app-scene { display: block; width: 100%; height: 100%; object-fit: cover; }
+.status { position: relative; display: flex; align-items: center; gap: 12px; margin: -34px 14px 14px; padding: 14px; border-radius: 22px; background: #fff; box-shadow: var(--gr-shadow); }
+.status .circle { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 24px; }
+.status.pendiente .circle { background: var(--gr-coral); }
+.status.en_revision .circle { background: var(--gr-periwinkle); }
+.status.resuelto .circle { background: #3fae7a; }
+.status div { flex: 1; min-width: 0; }
+.st { margin: 0; font-weight: 800; font-size: 1rem; color: var(--gr-ink); }
+.sn { margin: 2px 0 0; font-size: 0.8125rem; color: var(--gr-muted); }
+h1 { margin: 6px 2px 2px; font-size: 1.5rem; line-height: 1.2; font-weight: 800; color: var(--gr-ink); letter-spacing: -0.02em; }
+.folio { margin: 0 2px 10px; font-size: 0.8125rem; font-weight: 600; color: var(--gr-muted); }
+.desc { margin: 0 2px; line-height: 1.55; }
+.rows { padding: 6px 14px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gr-line); }
+.row:last-child { border-bottom: 0; }
+.ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 20px; }
+.i1 { background: var(--gr-coral); } .i2 { background: var(--gr-periwinkle); } .i3 { background: #e6a23c; } .i4 { background: #3fae7a; }
+.k { flex: 1; font-size: 0.875rem; color: var(--gr-muted); }
+.v { max-width: 55%; text-align: right; font-weight: 700; color: var(--gr-ink); word-break: break-word; }
+.maplink { display: inline-flex; align-items: center; gap: 6px; min-height: var(--gr-touch); margin: 2px 4px; color: var(--gr-indigo); font-weight: 800; text-decoration: none; }
+ion-segment { --background: #fff; border-radius: 999px; box-shadow: var(--gr-shadow-sm); min-height: 48px; padding: 3px; }
+ion-segment-button { min-height: 42px; --color: var(--gr-text); --color-checked: #fff; --indicator-color: var(--gr-indigo); --border-radius: 999px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.delete { margin-top: 24px; }
+.spacer { height: 90px; }

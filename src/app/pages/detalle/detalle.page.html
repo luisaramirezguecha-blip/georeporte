@@ -1,0 +1,98 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/reportes" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del reporte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loading()) {
+    <div class="gr-page">
+      <ion-skeleton-text [animated]="true" style="height: 200px; border-radius: 28px"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 60%; height: 22px"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 90%"></ion-skeleton-text>
+    </div>
+  } @else if (report(); as r) {
+    <div class="gr-page">
+      <div class="cover">
+        @if (r.photo) {
+          <img [src]="r.photo" alt="Foto del reporte" />
+        } @else {
+          <app-scene [pins]="false" />
+        }
+      </div>
+
+      <div class="status" [class]="r.status">
+        <span class="circle"><ion-icon [name]="statusIcon(r.status)" aria-hidden="true"></ion-icon></span>
+        <div>
+          <p class="st">{{ statusLabels[r.status] }}</p>
+          <p class="sn">{{ statusNote(r.status) }}</p>
+        </div>
+        @if (r.pendingSync) { <app-status-badge kind="offline" /> }
+      </div>
+
+      <h1>{{ r.title }}</h1>
+      <p class="folio">{{ folioOf(r) }} · {{ whenOf(r) }}</p>
+      <p class="desc">{{ r.description }}</p>
+
+      <h2 class="gr-section">Resumen</h2>
+      <div class="gr-card rows">
+        <div class="row">
+          <app-category-icon [category]="r.category" [size]="40" />
+          <span class="k">Tipo</span><span class="v">{{ categoryLabels[r.category] }}</span>
+        </div>
+        <div class="row">
+          <span class="ic i1"><ion-icon name="flag-outline"></ion-icon></span>
+          <span class="k">Prioridad</span><span class="v">{{ priorityLabels[r.priority] }}</span>
+        </div>
+        @if (r.address) {
+          <div class="row">
+            <span class="ic i2"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="k">Dirección</span><span class="v">{{ r.address }}</span>
+          </div>
+        }
+        @if (r.weather) {
+          <div class="row">
+            <span class="ic i3"><ion-icon name="partly-sunny-outline"></ion-icon></span>
+            <span class="k">Clima</span><span class="v">{{ r.weather }}</span>
+          </div>
+        }
+        @if (r.latitude !== undefined && r.longitude !== undefined) {
+          <div class="row">
+            <span class="ic i4"><ion-icon name="navigate-outline"></ion-icon></span>
+            <span class="k">GPS</span><span class="v">{{ r.latitude.toFixed(5) }}, {{ r.longitude.toFixed(5) }}</span>
+          </div>
+        }
+      </div>
+      @if (r.latitude !== undefined && r.longitude !== undefined) {
+        <a class="maplink" [href]="mapUrl(r)" target="_blank" rel="noopener">
+          <ion-icon name="map-outline"></ion-icon> Ver en el mapa
+        </a>
+      }
+
+      <h2 class="gr-section">Cambiar estado</h2>
+      <ion-segment [value]="r.status" [disabled]="busy()" (ionChange)="changeStatus($event)">
+        @for (s of statuses; track s) {
+          <ion-segment-button [value]="s"><ion-label>{{ statusLabels[s] }}</ion-label></ion-segment-button>
+        }
+      </ion-segment>
+
+      <ion-button class="delete" expand="block" fill="outline" color="danger" [disabled]="busy()" (click)="confirmDelete()">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Eliminar reporte
+      </ion-button>
+      <div class="spacer"></div>
+    </div>
+  } @else {
+    <div class="gr-page">
+      <div class="gr-empty">
+        <app-scene [pins]="false" />
+        <h2>No encontramos este reporte</h2>
+        <p>Pudo ser eliminado o aún no está disponible sin conexión.</p>
+        <ion-button class="cta" (click)="goBack()">Volver a la lista</ion-button>
+      </div>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,14 @@
+.bubble { display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 14px; border-radius: 999px; background: var(--gr-coral); color: #fff; font-size: 0.8125rem; font-weight: 700; box-shadow: 0 6px 14px rgba(240, 128, 95, 0.4); }
+.bubble b { font-size: 1.125rem; font-weight: 800; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin: 0 -2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--gr-touch); padding: 4px 16px; border: 0; border-radius: 999px; background: #fff; color: var(--gr-text);
+  font-family: inherit; font-size: 0.875rem; font-weight: 700; box-shadow: var(--gr-shadow-sm); }
+.chip.with-icon { padding-left: 8px; }
+.chip.on { background: linear-gradient(135deg, #3f46b8, #6a5be0); color: #fff; box-shadow: 0 6px 14px rgba(63, 70, 184, 0.35); }
+.skeleton { display: flex; gap: 12px; }
+.sk-thumb { width: 64px; height: 64px; border-radius: 18px; flex: none; margin: 0; }
+.sk-lines { flex: 1; ion-skeleton-text { height: 14px; } }
+.spacer { height: 90px; }
+.fab { margin-bottom: 76px; }
+ion-fab-button { --background: var(--gr-coral); --color: #fff; --box-shadow: 0 10px 20px rgba(240, 128, 95, 0.45); }

@@ -1,0 +1,58 @@
+/* GeoReporte · estilo suave: cielo al amanecer, índigo y acento coral */
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --gr-ink: #1f2460;
+  --gr-text: #2b3070;
+  --gr-muted: #5b6288;
+  --gr-indigo: #3f46b8;
+  --gr-violet: #6a5be0;
+  --gr-periwinkle: #7e86e6;
+  --gr-lavender: #eceeff;
+  --gr-line: #dfe2f7;
+  --gr-coral: #f0805f;
+  --gr-coral-dark: #d9603f;
+  --gr-card: #ffffff;
+
+  --gr-radius: 24px;
+  --gr-radius-md: 18px;
+  --gr-shadow: 0 8px 24px rgba(63, 70, 184, 0.12);
+  --gr-shadow-sm: 0 3px 10px rgba(63, 70, 184, 0.1);
+  --gr-touch: 44px;
+
+  --ion-color-primary: #3f46b8;
+  --ion-color-primary-rgb: 63, 70, 184;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #373ea2;
+  --ion-color-primary-tint: #5259c0;
+
+  --ion-color-secondary: #f0805f;
+  --ion-color-secondary-rgb: 240, 128, 95;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #d37154;
+  --ion-color-secondary-tint: #f28d6f;
+
+  --ion-color-danger: #c0392b;
+  --ion-color-danger-rgb: 192, 57, 43;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #a93226;
+  --ion-color-danger-tint: #c64d40;
+
+  --ion-background-color: #f1f2ff;
+  --ion-background-color-rgb: 241, 242, 255;
+  --ion-text-color: #2b3070;
+  --ion-text-color-rgb: 43, 48, 112;
+
+  /* Estados: texto oscuro sobre fondo suave */
+  --gr-pendiente-fg: #a3401c;
+  --gr-pendiente-bg: #ffe8dc;
+  --gr-revision-fg: #2f38a6;
+  --gr-revision-bg: #e2e6ff;
+  --gr-resuelto-fg: #17663f;
+  --gr-resuelto-bg: #dcf5e7;
+  --gr-offline-fg: #475069;
+  --gr-offline-bg: #eceef5;
+}

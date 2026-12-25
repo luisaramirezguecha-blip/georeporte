@@ -1,0 +1,93 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>GeoReporte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (!online()) {
+    <div class="gr-offline-banner" role="status">
+      <ion-icon name="cloud-offline-outline"></ion-icon>
+      Sin conexión · mostrando datos guardados
+    </div>
+  }
+
+  <div class="gr-page">
+    <app-page-hero title="Tu ciudad, hoy" subtitle="Lo que se ha reportado en tu barrio">
+      <span class="bubble"><b>{{ reports().length }}</b> reportes</span>
+    </app-page-hero>
+
+    <ion-searchbar placeholder="Buscar por título o dirección" [debounce]="0" (ionInput)="onSearch($event)"></ion-searchbar>
+
+    <div class="chips" role="group" aria-label="Filtrar por estado">
+      @for (s of statusFilters; track s.value) {
+        <button type="button" class="chip" [class.on]="statusFilter() === s.value" (click)="setStatus(s.value)">{{ s.label }}</button>
+      }
+    </div>
+
+    <div class="chips cats" role="group" aria-label="Filtrar por tipo de problema">
+      <button type="button" class="chip" [class.on]="category() === 'todas'" (click)="setCategory('todas')">Todos</button>
+      @for (c of categories; track c) {
+        <button type="button" class="chip with-icon" [class.on]="category() === c" (click)="setCategory(c)">
+          <app-category-icon [category]="c" [size]="24" />
+          {{ shortLabels[c] }}
+        </button>
+      }
+    </div>
+
+    @if (loading() && reports().length === 0) {
+      @for (n of [1, 2, 3]; track n) {
+        <div class="gr-card skeleton">
+          <ion-skeleton-text [animated]="true" class="sk-thumb"></ion-skeleton-text>
+          <div class="sk-lines">
+            <ion-skeleton-text [animated]="true" style="width: 70%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 45%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 85%"></ion-skeleton-text>
+          </div>
+        </div>
+      }
+    } @else if (reports().length === 0 && error()) {
+      <div class="gr-empty">
+        <app-scene [pins]="false" />
+        <h2>No pudimos cargar los reportes</h2>
+        <p>{{ error() }}</p>
+        <ion-button class="cta" (click)="retry()">Reintentar</ion-button>
+      </div>
+    } @else if (reports().length === 0) {
+      <div class="gr-empty">
+        <app-scene [pins]="false" />
+        <h2>Aún no hay reportes</h2>
+        <p>Avisa del primer problema con foto y ubicación.</p>
+        <ion-button class="cta" (click)="goNew()">Crear primer reporte</ion-button>
+      </div>
+    } @else if (filtered().length === 0) {
+      <div class="gr-empty">
+        <app-scene [pins]="false" />
+        <h2>Sin resultados</h2>
+        <p>Ningún reporte coincide con la búsqueda o los filtros.</p>
+        <ion-button fill="outline" (click)="clearFilters()">Limpiar filtros</ion-button>
+      </div>
+    } @else {
+      @for (r of visible(); track r.id) {
+        <app-report-card [report]="r" />
+      }
+      <ion-infinite-scroll [disabled]="!hasMore()" (ionInfinite)="loadMore($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    }
+    <div class="spacer"></div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="fab">
+    <ion-fab-button color="secondary" aria-label="Nuevo reporte" (click)="goNew()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

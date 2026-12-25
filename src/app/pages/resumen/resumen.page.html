@@ -1,0 +1,90 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>GeoReporte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="gr-page">
+    <app-page-hero title="Tu barrio en números" subtitle="Así vamos, paso a paso" />
+
+    <div class="gr-card progress">
+      <div class="top">
+        <p class="big">
+          @if (total() === 0) { Aún no hay reportes }
+          @else { Resolvimos {{ resolved() }} de {{ total() }} }
+        </p>
+        <span class="pct">{{ percent() }}%</span>
+      </div>
+      <div class="bar" role="img" [attr.aria-label]="percent() + '% resuelto'"><span [style.width.%]="percent()"></span></div>
+    </div>
+
+    <h2 class="gr-section first">Resumen de hoy</h2>
+    <div class="gr-card rows">
+      <div class="row">
+        <span class="ic pendiente"><ion-icon name="alert"></ion-icon></span>
+        <span class="k">Pendientes</span><span class="v">{{ counts()['pendiente'] }}</span>
+      </div>
+      <div class="row">
+        <span class="ic en_revision"><ion-icon name="search"></ion-icon></span>
+        <span class="k">En revisión</span><span class="v">{{ counts()['en_revision'] }}</span>
+      </div>
+      <div class="row">
+        <span class="ic resuelto"><ion-icon name="checkmark"></ion-icon></span>
+        <span class="k">Resueltos</span><span class="v">{{ counts()['resuelto'] }}</span>
+      </div>
+    </div>
+
+    @if (pending() > 0) {
+      <div class="gr-card sync">
+        <p class="gr-title">{{ pending() }} reporte(s) esperando señal</p>
+        <p class="gr-muted">Se enviarán solos cuando vuelva internet.</p>
+        <ion-button size="small" fill="outline" [disabled]="syncing() || !online()" (click)="sync()">
+          <ion-icon slot="start" name="sync-outline"></ion-icon>
+          Enviar ahora
+        </ion-button>
+      </div>
+    }
+
+    <h2 class="gr-section">Qué se reporta más</h2>
+    @if (byCategory().length === 0) {
+      <div class="gr-card"><p class="gr-muted">Cuando haya reportes, aquí verás qué problemas se repiten.</p></div>
+    } @else {
+      <div class="gr-card kinds">
+        @for (k of byCategory(); track k.category) {
+          <div class="kind">
+            <app-category-icon [category]="k.category" [size]="40" />
+            <div class="kbody">
+              <span class="kname">{{ categoryLabels[k.category] }}</span>
+              <span class="kbar"><span [style.width.%]="k.width"></span></span>
+            </div>
+            <span class="kn">{{ k.n }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    <h2 class="gr-section">Puntos en el mapa</h2>
+    @if (located().length === 0) {
+      <div class="gr-card"><p class="gr-muted">Todavía no hay reportes con ubicación GPS.</p></div>
+    } @else {
+      <div class="gr-card pins">
+        @for (r of located(); track r.id) {
+          <div class="item">
+            <button type="button" class="info" (click)="open(r)">
+              <span class="gr-title">{{ r.title }}</span>
+              <span class="gr-muted where">{{ r.address ?? r.latitude!.toFixed(4) + ', ' + r.longitude!.toFixed(4) }}</span>
+            </button>
+            <a class="maplink" [href]="mapUrl(r)" target="_blank" rel="noopener" aria-label="Ver en el mapa">
+              <ion-icon name="map-outline"></ion-icon>
+            </a>
+          </div>
+        }
+      </div>
+    }
+    <div class="spacer"></div>
+  </div>
+</ion-content>

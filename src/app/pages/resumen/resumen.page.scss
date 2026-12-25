@@ -1,0 +1,27 @@
+.progress .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.big { margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--gr-ink); }
+.pct { font-size: 1.5rem; font-weight: 800; color: var(--gr-indigo); }
+.bar { height: 12px; border-radius: 999px; background: var(--gr-lavender); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6a5be0, #3fae7a); }
+.rows { padding: 4px 14px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gr-line); }
+.row:last-child { border-bottom: 0; }
+.ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 22px; }
+.ic.pendiente { background: var(--gr-coral); } .ic.en_revision { background: var(--gr-periwinkle); } .ic.resuelto { background: #3fae7a; }
+.k { flex: 1; font-weight: 600; color: var(--gr-text); }
+.v { font-size: 1.25rem; font-weight: 800; color: var(--gr-ink); }
+.sync p { margin: 0 0 8px; }
+.kinds { padding: 8px 14px; }
+.kind { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.kbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.kname { font-weight: 700; font-size: 0.9375rem; color: var(--gr-ink); }
+.kbar { height: 8px; border-radius: 999px; background: var(--gr-lavender); overflow: hidden; }
+.kbar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7e86e6, #3f46b8); }
+.kn { font-weight: 800; font-size: 1.125rem; color: var(--gr-ink); min-width: 24px; text-align: right; }
+.pins { padding: 0; }
+.item { display: flex; align-items: center; border-bottom: 1px solid var(--gr-line); }
+.item:last-child { border-bottom: 0; }
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; background: none; border: 0; padding: 12px 14px; min-height: var(--gr-touch); font-family: inherit; color: var(--gr-ink); }
+.info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maplink { display: grid; place-items: center; width: 52px; min-height: 52px; color: var(--gr-indigo); font-size: 24px; }
+.spacer { height: 90px; }
